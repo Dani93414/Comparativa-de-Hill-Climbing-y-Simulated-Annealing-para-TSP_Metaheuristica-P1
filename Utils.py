@@ -1,0 +1,19 @@
+import random
+
+def calcular_distancia(ruta, matriz_distancias):
+    """
+    Calcula la distancia total de una ruta dada una matriz de distancias.
+    """
+    distancia_total = 0
+    for i in range(len(ruta) - 1):
+        distancia_total += matriz_distancias[ruta[i]][ruta[i + 1]]
+    distancia_total += matriz_distancias[ruta[-1]][ruta[0]]  # Volver a la ciudad de origen
+    return distancia_total
+
+def generar_solucion_inicial(n):
+    """
+    Genera una solución inicial aleatoria para el problema TSP.
+    """
+    solucion = list(range(n))  # Lista de ciudades [0, 1, 2, ..., n-1]
+    random.shuffle(solucion)  # Mezcla aleatoriamente
+    return solucion
