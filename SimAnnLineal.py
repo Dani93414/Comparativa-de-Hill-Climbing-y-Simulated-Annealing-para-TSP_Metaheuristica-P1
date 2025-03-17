@@ -1,36 +1,7 @@
-import random
 import math
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-
-# Generador de distancias entre ciudades
-def generador(nCiudades):
-    tsp = []
-    for i in range(nCiudades):
-        distancias = []
-        for j in range(nCiudades):
-            if j == i:
-                distancias.append(0)
-            elif j < i:
-                distancias.append(tsp[j][i])
-            else:
-                distancias.append(random.randint(10, 1000))
-        tsp.append(distancias)
-    return tsp
-
-# Evalúa la distancia de una solución dada
-def evaluarSolucion(tsp, solucion):
-    distancia = sum(tsp[solucion[i]][solucion[i+1]] for i in range(len(solucion)-1))
-    distancia += tsp[solucion[-1]][solucion[0]]
-    return distancia
-
-# Genera un vecino intercambiando dos ciudades
-def obtenerVecino(solucion):
-    vecino = solucion[:]
-    i, j = random.sample(range(len(solucion)), 2)
-    vecino[i], vecino[j] = vecino[j], vecino[i]
-    return vecino
+import random
+from TSPGenerator import generador
+from Utils import calcular_distancia, generar_solucion_inicial
 
 # Algoritmo Simulated Annealing (enfriamiento lineal)
 def simAnnealing(tsp, t0, tf, beta):
