@@ -12,7 +12,7 @@ def simAnnealing(tsp, t0, tf, alpha):
     mejores_distancias = []
 
     while t > tf:
-        vecino = obtenerVecino(solucion)
+        vecino = obtener_vecino(solucion)
         distancia_v = calcular_distancia(vecino, tsp)
         delta = distancia_v - distancia
 
