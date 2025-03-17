@@ -17,3 +17,13 @@ def generar_solucion_inicial(n):
     solucion = list(range(n))  # Lista de ciudades [0, 1, 2, ..., n-1]
     random.shuffle(solucion)  # Mezcla aleatoriamente
     return solucion
+
+def obtenerVecino(solucion):
+    """
+    Genera un vecino intercambiando dos ciudades.
+    """
+    vecino = solucion[:]
+    i, j = random.sample(range(len(solucion)), 2)
+    vecino[i], vecino[j] = vecino[j], vecino[i]
+    return vecino
+    
