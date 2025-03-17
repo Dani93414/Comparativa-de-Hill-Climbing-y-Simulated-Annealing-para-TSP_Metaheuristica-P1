@@ -18,7 +18,7 @@ def generar_solucion_inicial(n):
     random.shuffle(solucion)  # Mezcla aleatoriamente
     return solucion
 
-def obtenerVecino(solucion):
+def obtener_vecino(solucion):
     """
     Genera un vecino intercambiando dos ciudades.
     """
