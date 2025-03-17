@@ -99,6 +99,7 @@ plt.ylabel("Distancia")
 plt.xticks(range(2, 21, 2))  # Eje X ajustado para coincidir con las otras gráficas
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnGeométrica.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # --- Gráfica 2: Mejor y Peor Distancia para Diferentes Alphas ---
@@ -113,6 +114,7 @@ plt.ylabel("Distancia")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnGeométrica_Mejor_Distancia.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # --- Gráfica 3: Distancia Promedio para Diferentes Alphas ---
@@ -126,6 +128,7 @@ plt.ylabel("Distancia Media")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnGeométrica_Distancia_Promedio.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # --- Gráfica 4: Óptimo Promedio para Diferentes Alphas ---
@@ -140,4 +143,5 @@ plt.ylabel("Óptimo Promedio")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnGeométrica_Óptimo_Promedio.png", dpi=300, bbox_inches="tight")
 plt.show()
