@@ -1,7 +1,7 @@
 import math
 import random
 from TSPGenerator import generador
-from Utils import calcular_distancia, generar_solucion_inicial
+from Utils import calcular_distancia, generar_solucion_inicial, obtener_vecino
 
 # Algoritmo Simulated Annealing
 def simAnnealing(tsp, t0, tf, alpha):
