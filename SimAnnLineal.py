@@ -6,16 +6,16 @@ from Utils import calcular_distancia, generar_solucion_inicial, obtener_vecino
 # Algoritmo Simulated Annealing (enfriamiento lineal)
 def simAnnealing(tsp, t0, tf, beta):
     t = t0
-    solucion = list(range(len(tsp)))
+    solucion = generar_solucion_inicial((len(tsp)))
     random.shuffle(solucion)
-    distancia = evaluarSolucion(tsp, solucion)
-
+    distancia = calcular_distancia(solucion, tsp)
+    
     mejores_distancias = []
     i = 0
 
     while t > tf:
-        vecino = obtenerVecino(solucion)
-        distancia_v = evaluarSolucion(tsp, vecino)
+        vecino = obtener_vecino(solucion)
+        distancia_v = calcular_distancia(vecino, tsp)
         delta = distancia_v - distancia
 
         if delta < 0 or random.random() < math.exp(-delta / t):
