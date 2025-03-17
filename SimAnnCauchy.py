@@ -1,50 +1,21 @@
-import random
 import math
-import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.cm as cm
-
-# Generador de distancias entre ciudades
-def generador(nCiudades):
-    tsp = []
-    for i in range(nCiudades):
-        distancias = []
-        for j in range(nCiudades):
-            if j == i:
-                distancias.append(0)
-            elif j < i:
-                distancias.append(tsp[j][i])
-            else:
-                distancias.append(random.randint(10, 1000))
-        tsp.append(distancias)
-    return tsp
-
-# Evalúa la distancia de una solución dada
-def evaluarSolucion(tsp, solucion):
-    distancia = sum(tsp[solucion[i]][solucion[i+1]] for i in range(len(solucion)-1))
-    distancia += tsp[solucion[-1]][solucion[0]]
-    return distancia
-
-# Genera un vecino intercambiando dos ciudades
-def obtenerVecino(solucion):
-    vecino = solucion[:]
-    i, j = random.sample(range(len(solucion)), 2)
-    vecino[i], vecino[j] = vecino[j], vecino[i]
-    return vecino
+import random
+from TSPGenerator import generador
+from Utils import calcular_distancia, generar_solucion_inicial, obtener_vecino
 
 # Algoritmo Simulated Annealing con enfriamiento Cauchy modificado
 def simAnnealingCauchy(tsp, t0, tf, M):
     beta = (t0 - tf) / (M * t0 * tf)  # Cálculo de beta según la fórmula
     t = t0
-    solucion = list(range(len(tsp)))
+    solucion = generar_solucion_inicial((len(tsp)))
     random.shuffle(solucion)
-    distancia = evaluarSolucion(tsp, solucion)
+    distancia = calcular_distancia(solucion, tsp)
 
     mejores_distancias = []
 
     for i in range(M):  # Iteramos un número fijo de veces M
-        vecino = obtenerVecino(solucion)
-        distancia_v = evaluarSolucion(tsp, vecino)
+        vecino = obtener_vecino(solucion)
+        distancia_v = calcular_distancia(vecino, tsp)
         delta = distancia_v - distancia
 
         if delta < 0 or random.random() < math.exp(-delta / t):
