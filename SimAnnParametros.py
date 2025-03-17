@@ -90,6 +90,7 @@ plt.ylabel("Distancia")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("Mejor_Distancia_T0.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # Distancia promedio para diferentes t0
@@ -102,6 +103,7 @@ plt.ylabel("Distancia Promedio")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("Distancia_Promedio_T0.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # Óptimo promedio para diferentes t0
@@ -115,6 +117,7 @@ plt.ylabel("Óptimo Promedio")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("Óptimo_Promedio_T0.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # --- Gráficas para tf ---
@@ -146,6 +149,7 @@ plt.ylabel("Distancia")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("Mejor_Distancia_Tf.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # Distancia promedio para diferentes tf
@@ -158,6 +162,7 @@ plt.ylabel("Distancia Promedio")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("Distancia_Promedio_Tf.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # Óptimo promedio para diferentes tf
@@ -171,4 +176,5 @@ plt.ylabel("Óptimo Promedio")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("Óptimo_Promedio_Tf.png", dpi=300, bbox_inches="tight")
 plt.show()
