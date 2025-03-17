@@ -98,6 +98,7 @@ plt.ylabel("Distancia")
 plt.xticks(range(2, 21, 2))  # Eje X con valores de 1 a 20 de 2 en 2
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnCauchy_Mejor_Distancia.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # --- Gráfica 2: Distancia Promedio ---
@@ -111,6 +112,7 @@ plt.ylabel("Distancia Media")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnCauchy_Distancia_Promedio.png", dpi=300, bbox_inches="tight")
 plt.show()
 
 # --- Gráfica 3: Óptimo Promedio ---
@@ -125,4 +127,5 @@ plt.ylabel("Óptimo Promedio")
 plt.xticks(range(2, 21, 2))
 plt.legend()
 plt.grid()
+plt.savefig("SimmAnnCauchy_Óptimo_Promedio.png", dpi=300, bbox_inches="tight")
 plt.show()
