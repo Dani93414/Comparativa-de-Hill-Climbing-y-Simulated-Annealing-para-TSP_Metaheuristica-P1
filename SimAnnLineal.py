@@ -40,22 +40,27 @@ def GenerarGraficas():
     t0, tf = 1000, 0.1
     iteraciones = 10
 
-    # Resultados para diferentes valores de beta
-    resultados = {beta: {"Mejor": [], "Media": [], "Peor": []} for beta in betas}
+   # Resultados para diferentes valores de beta
+    resultados = {beta: {"Mejor": [], "Peor": [], "Convergencia": []} for beta in betas}
 
     # Calcular resultados para diferentes valores de beta
     for beta in betas:
         for n in num_ciudades:
             tsp = generador(n)
             distancias_finales = []
-
+            convergencias = []
+    
             for _ in range(iteraciones):
-                _, distancia, _ = simAnnealing(tsp, t0, tf, beta)
+                _, distancia, mejores_distancias = simAnnealing(tsp, t0, tf, beta)
                 distancias_finales.append(distancia)
-
+                convergencias.append(mejores_distancias)
+    
             resultados[beta]["Mejor"].append(np.min(distancias_finales))
-            resultados[beta]["Media"].append(np.mean(distancias_finales))
             resultados[beta]["Peor"].append(np.max(distancias_finales))
+             # Guardar la curva de convergencia promedio para este número de ciudades
+            convergencias = np.array([np.interp(np.linspace(0, 1, 100), np.linspace(0, 1, len(c)), c) for c in convergencias]) 
+            resultados[beta]["Convergencia"].append(np.mean(convergencias, axis=0))
+
 
     # Crear directorio de resultados
     ruta_resultados = os.path.join(os.getcwd(), "resultados", "SimAnnLineal")
@@ -79,21 +84,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "SimmAnnLineal_Mejor_Distancia.png"), dpi=300, bbox_inches="tight")
     plt.show()
 
-    # --- Gráfica 2: Distancia Promedio ---
-    plt.figure(figsize=(10, 5))
-    for beta, color in zip(betas, colors):
-        plt.plot(num_ciudades, resultados[beta]["Media"], label=f"Media β={beta}", color=color)
-
-    plt.title("Simulated Annealing (Lineal) - Distancia Promedio")
-    plt.xlabel("N")
-    plt.ylabel("Distancia Media")
-    plt.xticks(range(2, 21, 2))
-    plt.legend()
-    plt.grid()
-    plt.savefig(os.path.join(ruta_resultados, "SimmAnnLineal_Distancia_Promedio.png"), dpi=300, bbox_inches="tight")
-    plt.show()
-
-    # --- Gráfica 3: Óptimo Promedio ---
+    # --- Gráfica 2: Óptimo Promedio ---
     plt.figure(figsize=(10, 5))
     for beta, color in zip(betas, colors):
         optimal_average = np.array(resultados[beta]["Mejor"]) / np.array(resultados[beta]["Peor"])
@@ -107,3 +98,31 @@ def GenerarGraficas():
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "SimmAnnLineal_Optimo_Promedio.png"), dpi=300, bbox_inches="tight")
     plt.show()
+    
+    # --- Gráfica 3: Convergencia del Algoritmo para beta fijo ---
+    beta_fijo = 0.1  # Ejemplo de valor fijo de beta
+    plt.figure(figsize=(10, 5))
+    for i, n in enumerate(num_ciudades):
+        plt.plot(resultados[beta_fijo]["Convergencia"][i], label=f"{n} ciudades", alpha=0.6)
+    
+    plt.title(f"Convergencia del Algoritmo - beta={beta_fijo}")
+    plt.xlabel("Iteraciones Normalizadas")
+    plt.ylabel("Mejor Distancia Encontrada")
+    plt.legend(loc="upper right", fontsize="small")
+    plt.grid()
+    plt.savefig(os.path.join(ruta_resultados, "Convergence_Lineal.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+    
+    # --- Gráfica 4: Evolución de la Mejor Distancia para Diferentes betas (20 ciudades) ---  
+    plt.figure(figsize=(10, 5))
+    for beta, color in zip(betas, colors):
+        plt.plot(resultados[beta]["Convergencia"][-1], label=f"beta={beta}", color=color)
+    
+    plt.title("Evolución de la Mejor Distancia con Diferentes betas (20 ciudades)")
+    plt.xlabel("Iteraciones Normalizadas")
+    plt.ylabel("Mejor Distancia Encontrada")
+    plt.legend()
+    plt.grid()
+    plt.savefig(os.path.join(ruta_resultados, "Distance_Evolution_20_Cities_Lineal.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+
