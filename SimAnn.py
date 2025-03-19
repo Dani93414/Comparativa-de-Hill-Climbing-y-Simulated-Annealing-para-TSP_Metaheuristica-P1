@@ -1,6 +1,7 @@
 import os
 import math
 import random
+import time
 import numpy as np
 import matplotlib.pyplot as plt
 import matplotlib.cm as cm
@@ -44,15 +45,20 @@ def GenerarGraficas():
 
     # Calcular resultados para diferentes valores de alpha
     for alpha in alphas:
+        tiempos_ejecucion = []
         for n in num_ciudades:
             tsp = generador(n)
             distancias_finales = []
             convergencias = []
+            tiempos = []
 
             for _ in range(iteraciones):
+                start_time = time.time()
                 _, distancia, mejores_distancias = simAnnealing(tsp, t0, tf, alpha)
+                tiempos.append(time.time() - start_time)
                 distancias_finales.append(distancia)
                 convergencias.append(mejores_distancias)
+            tiempos_ejecucion.append(np.mean(tiempos))
 
             resultados[alpha]["Mejor"].append(np.min(distancias_finales))
             resultados[alpha]["Media"].append(np.mean(distancias_finales))
@@ -148,4 +154,16 @@ def GenerarGraficas():
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Distance_Evolution_20_Cities.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+
+
+    # --- Gráfica 6: Gráfica tiempo de ejecución ---
+    plt.figure(figsize=(10, 5))
+    plt.plot(num_ciudades, tiempos_ejecucion, marker='s', linestyle='-', color='orange', label=f'Tiempo de ejecución ({iteraciones} iteraciones)')
+    plt.xlabel("Número de ciudades (N)")
+    plt.ylabel("Tiempo de ejecución (s)")
+    plt.title(f"Tiempo de ejecución vs Número de ciudades - Geométrica ({iteraciones} iteraciones)")
+    plt.grid()
+    plt.legend()
+    plt.savefig(os.path.join(ruta_resultados, f"Execution_Time_Geométrica_{iteraciones}.png"), dpi=300, bbox_inches="tight")
     plt.show()
