@@ -1,65 +1,69 @@
 import os
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-from TSPGenerator import generador
-from SimAnn import simAnnealing
-from HillClimbing import hill_climbing_maxima_pendiente  # Asegúrate de tener este módulo
-import Experiments  # Importa el archivo de experimentos
 
-def crear_directorio_resultados(metodo):
-    ruta = f"resultados/{metodo}"
-    if not os.path.exists(ruta):
-        os.makedirs(ruta)
-    return ruta
+def menu_principal():
+    while True:
+        print("\n--- Menú Principal ---")
+        print("1. Simulated Annealing")
+        print("2. Hill Climbing (Pendiente de Implementación)")
+        print("3. Salir")
+        opcion = input("Seleccione una opción: ")
+        
+        if opcion == "1":
+            menu_simulated_annealing()
+        elif opcion == "2":
+            print("\nHill Climbing aún no está implementado.")
+        elif opcion == "3":
+            print("\nSaliendo del programa...")
+            break
+        else:
+            print("\nOpción no válida. Intente de nuevo.")
 
-def ejecutar_experimentos(metodo):
-    num_ciudades = list(range(3, 21))
-    alphas = [0.99, 0.9, 0.85, 0.8, 0.75]
-    t0, tf = 1000, 0.1
-    iteraciones = 10
-    resultados = {alpha: {"Mejor": [], "Media": [], "Peor": []} for alpha in alphas}
-    
-    for alpha in alphas:
-        for n in num_ciudades:
-            tsp = generador(n)
-            distancias_finales = []
-            
-            for _ in range(iteraciones):
-                if metodo == "SimAnn":
-                    _, distancia, _ = simAnnealing(tsp, t0, tf, alpha)
-                elif metodo == "HillClimbing":
-                    _, distancia = hill_climbing_maxima_pendiente(tsp)
-                
-                distancias_finales.append(distancia)
-            
-            resultados[alpha]["Mejor"].append(np.min(distancias_finales))
-            resultados[alpha]["Media"].append(np.mean(distancias_finales))
-            resultados[alpha]["Peor"].append(np.max(distancias_finales))
-    
-    return resultados
+def menu_simulated_annealing():
+    while True:
+        print("\n--- Simulated Annealing ---")
+        print("1. SimAnn")
+        print("2. SimAnnLineal")
+        print("3. SimAnnCauchy")
+        print("4. SimAnnParametros")
+        print("5. Volver al menú principal")
+        opcion = input("Seleccione un algoritmo: ")
+        
+        if opcion == "1":
+            ejecutar_simann()
+        elif opcion == "2":
+            ejecutar_simann_lineal()
+        elif opcion == "3":
+            ejecutar_simann_cauchy()
+        elif opcion == "4":
+            ejecutar_simann_parametros()
+        elif opcion == "5":
+            break
+        else:
+            print("\nOpción no válida. Intente de nuevo.")
 
-def main():
-    print("Selecciona el método a ejecutar:")
-    print("1. Simulated Annealing")
-    print("2. Hill Climbing")
-    opcion = input("Ingrese la opción (1 o 2): ")
-    
-    if opcion == "1":
-        metodo = "SimAnn"
-    elif opcion == "2":
-        metodo = "HillClimbing"
-    else:
-        print("Opción inválida.")
-        return
-    
-    print(f"Ejecutando {metodo}...")
-    resultados = ejecutar_experimentos(metodo)
-    ruta_resultados = crear_directorio_resultados(metodo)
-    
-    # Llamar a experiments.py para generar y guardar gráficos
-    Experiments.generar_graficas(resultados, ruta_resultados)
-    print(f"Gráficos guardados en {ruta_resultados}/")
+def ejecutar_simann():
+    from SimAnn import GenerarGraficas
+    print("\nEjecutando SimAnn...")
+    GenerarGraficas()
+    print("\nGráficos generados en /resultados/SimAnn")
+
+def ejecutar_simann_lineal():
+    from SimAnnLineal import GenerarGraficas
+    print("\nEjecutando SimAnnLineal...")
+    GenerarGraficas()
+    print("\nGráficos generados en /resultados/SimAnnLineal")
+
+def ejecutar_simann_cauchy():
+    from SimAnnCauchy import GenerarGraficas
+    print("\nEjecutando SimAnnCauchy...")
+    GenerarGraficas()
+    print("\nGráficos generados en /resultados/SimAnnCauchy")
+
+def ejecutar_simann_parametros():
+    from SimAnnParametros import GenerarGraficas
+    print("\nEjecutando SimAnnParametros...")
+    GenerarGraficas()
+    print("\nGráficos generados en /resultados/SimAnnParam")
 
 if __name__ == "__main__":
-    main()
+    menu_principal()
