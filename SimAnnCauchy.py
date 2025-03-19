@@ -53,14 +53,20 @@ def GenerarGraficas():
         for n in num_ciudades:
             tsp = generador(n)
             distancias_finales = []
+            convergencias = []
 
             for _ in range(iteraciones):
                 _, distancia, _ = simAnnealingCauchy(tsp, t0, tf, M)
                 distancias_finales.append(distancia)
+                convergencias.append(mejores_distancias)
 
             resultados[M]["Mejor"].append(np.min(distancias_finales))
-            resultados[M]["Media"].append(np.mean(distancias_finales))
             resultados[M]["Peor"].append(np.max(distancias_finales))
+
+             # Curva de convergencia promedio
+            convergencias = np.array([np.interp(np.linspace(0, 1, 100), np.linspace(0, 1, len(c)), c) for c in convergencias])
+            resultados[M]["Convergencia"].append(np.mean(convergencias, axis=0))
+
 
     # Crear directorio de resultados
     ruta_resultados = os.path.join(os.getcwd(), "resultados", "SimAnnCauchy")
@@ -78,24 +84,10 @@ def GenerarGraficas():
     plt.xticks(range(2, 21, 2))  # Eje X con valores de 1 a 20 de 2 en 2
     plt.legend()
     plt.grid()
-    plt.savefig(os.path.join(ruta_resultados, "SimmAnnLineal_Mejor_Distancia.png"), dpi=300, bbox_inches="tight")
+    plt.savefig(os.path.join(ruta_resultados, "SimmAnnCauchy_Mejor_Distancia.png"), dpi=300, bbox_inches="tight")
     plt.show()
 
-    # --- Gráfica 2: Distancia Promedio ---
-    plt.figure(figsize=(10, 5))
-    for M, color in zip(valores_M, colors):
-        plt.plot(num_ciudades, resultados[M]["Media"], label=f"Media M={M}", color=color)
-
-    plt.title("Simulated Annealing - Distancia Promedio (Cauchy Modificado)")
-    plt.xlabel("N")
-    plt.ylabel("Distancia Media")
-    plt.xticks(range(2, 21, 2))
-    plt.legend()
-    plt.grid()
-    plt.savefig(os.path.join(ruta_resultados, "SimmAnnLineal_Distancia_Promedio.png"), dpi=300, bbox_inches="tight")
-    plt.show()
-
-    # --- Gráfica 3: Óptimo Promedio ---
+    # --- Gráfica 2: Óptimo Promedio ---
     plt.figure(figsize=(10, 5))
     for M, color in zip(valores_M, colors):
         optimal_average = np.array(resultados[M]["Mejor"]) / np.array(resultados[M]["Peor"])
@@ -107,5 +99,32 @@ def GenerarGraficas():
     plt.xticks(range(2, 21, 2))
     plt.legend()
     plt.grid()
-    plt.savefig(os.path.join(ruta_resultados, "SimmAnnLineal_Optimo_Promedio.png"), dpi=300, bbox_inches="tight")
+    plt.savefig(os.path.join(ruta_resultados, "SimmAnnCauchy_Optimo_Promedio.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+    
+    # --- Gráfica 3: Convergencia del Algoritmo para M fijo ---
+    M_fijo = 2500  # Ejemplo de valor fijo de M
+    plt.figure(figsize=(10, 5))
+    for i, n in enumerate(num_ciudades):
+        plt.plot(resultados[M_fijo]["Convergencia"][i], label=f"{n} ciudades", alpha=0.6)
+    
+    plt.title(f"Convergencia del Algoritmo - M={M_fijo}")
+    plt.xlabel("Iteraciones Normalizadas")
+    plt.ylabel("Mejor Distancia Encontrada")
+    plt.legend(loc="upper right", fontsize="small")
+    plt.grid()
+    plt.savefig(os.path.join(ruta_resultados, "Convergence_Cauchy.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+    
+    # --- Gráfica 4: Evolución de la Mejor Distancia para Diferentes M (20 ciudades) ---
+    plt.figure(figsize=(10, 5))
+    for M, color in zip(valores_M, colors):
+        plt.plot(resultados[M]["Convergencia"][-1], label=f"M={M}", color=color)
+    
+    plt.title("Evolución de la Mejor Distancia con Diferentes M (20 ciudades)")
+    plt.xlabel("Iteraciones Normalizadas")
+    plt.ylabel("Mejor Distancia Encontrada")
+    plt.legend()
+    plt.grid()
+    plt.savefig(os.path.join(ruta_resultados, "Distance_Evolution_20_Cities_Cauchy.png"), dpi=300, bbox_inches="tight")
     plt.show()
