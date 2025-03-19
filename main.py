@@ -4,14 +4,14 @@ def menu_principal():
     while True:
         print("\n--- Menú Principal ---")
         print("1. Simulated Annealing")
-        print("2. Hill Climbing (Pendiente de Implementación)")
+        print("2. Hill Climbing")
         print("3. Salir")
         opcion = input("Seleccione una opción: ")
         
         if opcion == "1":
             menu_simulated_annealing()
         elif opcion == "2":
-            print("\nHill Climbing aún no está implementado.")
+            menu_hill_climbing()
         elif opcion == "3":
             print("\nSaliendo del programa...")
             break
@@ -41,6 +41,23 @@ def menu_simulated_annealing():
         else:
             print("\nOpción no válida. Intente de nuevo.")
 
+def menu_hill_climbing():
+    while True:
+        print("\n--- Hill Climbing ---")
+        print("1. Hill Climbing Máxima Pendiente")
+        print("2. Hill Climbing Estocástico")
+        print("3. Volver al menú principal")
+        opcion = input("Seleccione un algoritmo: ")
+        
+        if opcion == "1":
+            ejecutar_hill_climbing_maxp()
+        elif opcion == "2":
+            ejecutar_hill_climbing_est()
+        elif opcion == "3":
+            break
+        else:
+            print("\nOpción no válida. Intente de nuevo.")
+
 def ejecutar_simann():
     from SimAnn import GenerarGraficas
     print("\nEjecutando SimAnn...")
@@ -64,6 +81,18 @@ def ejecutar_simann_parametros():
     print("\nEjecutando SimAnnParametros...")
     GenerarGraficas()
     print("\nGráficos generados en /resultados/SimAnnParam")
+
+def ejecutar_hill_climbing_maxp():
+    from HillClimbing import GenerarGraficasMaxP
+    print("\nEjecutando Hill Climbing Máxima Pendiente...")
+    GenerarGraficasMaxP()
+    print("\nGráficos generados en /resultados/HillClimbingMaxP")
+
+def ejecutar_hill_climbing_est():
+    from HillClimbing import GenerarGraficasEst
+    print("\nEjecutando Hill Climbing Estocástico...")
+    GenerarGraficasEst()
+    print("\nGráficos generados en /resultados/HillClimbingEst")
 
 if __name__ == "__main__":
     menu_principal()
