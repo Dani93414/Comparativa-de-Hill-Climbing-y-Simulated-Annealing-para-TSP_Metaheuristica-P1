@@ -16,6 +16,8 @@ def simAnnealing(tsp, t0, tf, alpha):
 
     mejores_distancias = []
 
+    mejor_distancia = distancia  # Guarda la mejor distancia encontrada
+
     while t > tf:
         vecino = obtener_vecino(solucion)
         distancia_v = calcular_distancia(vecino, tsp)
@@ -24,11 +26,11 @@ def simAnnealing(tsp, t0, tf, alpha):
         if delta < 0 or random.random() < math.exp(-delta / t):
             solucion, distancia = vecino, distancia_v
 
-        mejores_distancias.append(distancia)
+        mejor_distancia = min(mejor_distancia, distancia)  # Guarda el mejor resultado visto hasta ahora
+        mejores_distancias.append(mejor_distancia)  # Almacena siempre el mejor
         t *= alpha
 
     return solucion, distancia, mejores_distancias
-
 
 def GenerarGraficas():
     # Parámetros
@@ -38,22 +40,28 @@ def GenerarGraficas():
     iteraciones = 10
 
     # Inicialización de resultados
-    resultados = {alpha: {"Mejor": [], "Media": [], "Peor": [], "StdDev": []} for alpha in alphas}
+    resultados = {alpha: {"Mejor": [], "Media": [], "Peor": [], "StdDev": [], "Convergencia": []} for alpha in alphas}
 
     # Calcular resultados para diferentes valores de alpha
     for alpha in alphas:
         for n in num_ciudades:
             tsp = generador(n)
             distancias_finales = []
+            convergencias = []
 
             for _ in range(iteraciones):
-                _, distancia, _ = simAnnealing(tsp, t0, tf, alpha)
+                _, distancia, mejores_distancias = simAnnealing(tsp, t0, tf, alpha)
                 distancias_finales.append(distancia)
+                convergencias.append(mejores_distancias)
 
             resultados[alpha]["Mejor"].append(np.min(distancias_finales))
             resultados[alpha]["Media"].append(np.mean(distancias_finales))
             resultados[alpha]["Peor"].append(np.max(distancias_finales))
             resultados[alpha]["StdDev"].append(np.std(distancias_finales))
+
+            # Guardar la curva de convergencia promedio para este número de ciudades
+            convergencias = np.array([np.interp(np.linspace(0, 1, 100), np.linspace(0, 1, len(c)), c) for c in convergencias])
+            resultados[alpha]["Convergencia"].append(np.mean(convergencias, axis=0))
 
     # Crear directorio de resultados
     ruta_resultados = os.path.join(os.getcwd(), "resultados", "SimAnn")
@@ -61,6 +69,7 @@ def GenerarGraficas():
 
     # Mapa de colores basado en alpha
     colors = cm.coolwarm(np.linspace(0, 1, len(alphas)))
+
 
     # Gráfica 1: Mejor, Peor y Media con Desviación Estándar para alpha fijo
     alpha_fijo = 0.99
@@ -126,4 +135,31 @@ def GenerarGraficas():
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Optimal_Average.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+
+    # Gráfica 5: Convergencia del Algoritmo para alpha fijo
+    alpha_fijo = 0.99
+    plt.figure(figsize=(10, 5))
+    for i, n in enumerate(num_ciudades):
+        plt.plot(resultados[alpha_fijo]["Convergencia"][i], label=f"{n} ciudades", alpha=0.6)
+
+    plt.title(f"Convergencia del Algoritmo - α={alpha_fijo}")
+    plt.xlabel("Iteraciones Normalizadas")
+    plt.ylabel("Mejor Distancia Encontrada")
+    plt.legend(loc="upper right", fontsize="small")
+    plt.grid()
+    plt.savefig(os.path.join(ruta_resultados, "Convergence.png"), dpi=300, bbox_inches="tight")
+    plt.show()
+
+    # Gráfica 6: Evolución de la Mejor Distancia para Diferentes Alphas (20 ciudades)
+    plt.figure(figsize=(10, 5))
+    for alpha, color in zip(alphas, colors):
+        plt.plot(resultados[alpha]["Convergencia"][-1], label=f"α={alpha}", color=color)
+
+    plt.title("Evolución de la Mejor Distancia con Diferentes Alphas (20 ciudades)")
+    plt.xlabel("Iteraciones Normalizadas")
+    plt.ylabel("Mejor Distancia Encontrada")
+    plt.legend()
+    plt.grid()
+    plt.savefig(os.path.join(ruta_resultados, "Distance_Evolution_20_Cities.png"), dpi=300, bbox_inches="tight")
     plt.show()
