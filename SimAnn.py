@@ -108,21 +108,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Best_Distance.png"), dpi=300, bbox_inches="tight")
     plt.show()
 
-    # Gráfica 3: Distancia Promedio para Diferentes Alphas
-    plt.figure(figsize=(10, 5))
-    for alpha, color in zip(alphas, colors):
-        plt.plot(num_ciudades, resultados[alpha]["Media"], label=f"Media α={alpha}", color=color)
-
-    plt.title("Simulated Annealing - Distancia Promedio")
-    plt.xlabel("Número de ciudades (N)")
-    plt.ylabel("Distancia Media")
-    plt.xticks(range(2, 21, 2))
-    plt.legend()
-    plt.grid()
-    plt.savefig(os.path.join(ruta_resultados, "Average_Distance.png"), dpi=300, bbox_inches="tight")
-    plt.show()
-
-    # Gráfica 4: Óptimo Promedio para Diferentes Alphas
+    # Gráfica 3: Óptimo Promedio para Diferentes Alphas
     plt.figure(figsize=(10, 5))
     for alpha, color in zip(alphas, colors):
         optimal_average = np.array(resultados[alpha]["Mejor"]) / np.array(resultados[alpha]["Peor"])
@@ -137,7 +123,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Optimal_Average.png"), dpi=300, bbox_inches="tight")
     plt.show()
 
-    # Gráfica 5: Convergencia del Algoritmo para alpha fijo
+    # Gráfica 4: Convergencia del Algoritmo para alpha fijo
     alpha_fijo = 0.99
     plt.figure(figsize=(10, 5))
     for i, n in enumerate(num_ciudades):
@@ -151,7 +137,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Convergence.png"), dpi=300, bbox_inches="tight")
     plt.show()
 
-    # Gráfica 6: Evolución de la Mejor Distancia para Diferentes Alphas (20 ciudades)
+    # Gráfica 5: Evolución de la Mejor Distancia para Diferentes Alphas (20 ciudades)
     plt.figure(figsize=(10, 5))
     for alpha, color in zip(alphas, colors):
         plt.plot(resultados[alpha]["Convergencia"][-1], label=f"α={alpha}", color=color)
