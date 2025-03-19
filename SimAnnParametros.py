@@ -38,7 +38,7 @@ def GenerarGraficas():
     # Mapa de colores para t0
     colors = cm.plasma(np.linspace(0, 1, len(t0_values)))
 
-    # Mejor distancia para diferentes t0
+    # --- Gráfica 1: Mejor distancia para diferentes t0 ---
     plt.figure(figsize=(10, 5))
     for t0, color in zip(t0_values, colors):
         plt.plot(num_ciudades, resultados_t0[t0]["Mejor"], label=f"t0={t0}", color=color)
@@ -51,7 +51,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Best_Distance_T0.png"))
     plt.show()
 
-    # Distancia promedio para diferentes t0
+    # --- Gráfica 2: Distancia promedio para diferentes t0 ---
     plt.figure(figsize=(10, 5))
     for t0, color in zip(t0_values, colors):
         plt.plot(num_ciudades, resultados_t0[t0]["Media"], label=f"t0={t0}", color=color)
@@ -64,7 +64,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Average_Distance_T0.png"))
     plt.show()
 
-    # Óptimo promedio para diferentes t0
+    # --- Gráfica 3: Óptimo promedio para diferentes t0 ---
     plt.figure(figsize=(10, 5))
     for t0, color in zip(t0_values, colors):
         optimal_average = np.array(resultados_t0[t0]["Mejor"]) / np.array(resultados_t0[t0]["Peor"])
@@ -97,7 +97,7 @@ def GenerarGraficas():
     # Mapa de colores para tf
     colors = cm.viridis(np.linspace(0, 1, len(tf_values)))
 
-    # Mejor distancia para diferentes tf
+    # --- Gráfica 4: Mejor distancia para diferentes tf ---
     plt.figure(figsize=(10, 5))
     for tf, color in zip(tf_values, colors):
         plt.plot(num_ciudades, resultados_tf[tf]["Mejor"], label=f"tf={tf}", color=color)
@@ -110,7 +110,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Best_Distance_Tf.png"))
     plt.show()
 
-    # Distancia promedio para diferentes tf
+    # --- Gráfica 5: Distancia promedio para diferentes tf ---
     plt.figure(figsize=(10, 5))
     for tf, color in zip(tf_values, colors):
         plt.plot(num_ciudades, resultados_tf[tf]["Media"], label=f"tf={tf}", color=color)
@@ -123,7 +123,7 @@ def GenerarGraficas():
     plt.savefig(os.path.join(ruta_resultados, "Average_Distance_Tf.png"))
     plt.show()
 
-    # Óptimo promedio para diferentes tf
+    # --- Gráfica 6: Óptimo promedio para diferentes tf ---
     plt.figure(figsize=(10, 5))
     for tf, color in zip(tf_values, colors):
         optimal_average = np.array(resultados_tf[tf]["Mejor"]) / np.array(resultados_tf[tf]["Peor"])
