@@ -21,10 +21,10 @@ def menu_principal():
 def menu_simulated_annealing():
     while True:
         print("\n--- Simulated Annealing ---")
-        print("1. SimAnn")
-        print("2. SimAnnLineal")
-        print("3. SimAnnCauchy")
-        print("4. SimAnnParametros")
+        print("1. SimAnn Geométrico")
+        print("2. SimAnn Lineal")
+        print("3. SimAnn Cauchy")
+        print("4. SimAnn Parámetros")
         print("5. Volver al menú principal")
         opcion = input("Seleccione un algoritmo: ")
         
@@ -59,7 +59,7 @@ def menu_hill_climbing():
             print("\nOpción no válida. Intente de nuevo.")
 
 def ejecutar_simann():
-    from SimAnn import GenerarGraficas
+    from SimAnnGeometrico import GenerarGraficas
     print("\nEjecutando SimAnn...")
     GenerarGraficas()
     print("\nGráficos generados en /resultados/SimAnn")

@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 import time
 from TSPGenerator import generador
-from SimAnn import simAnnealing
+from SimAnnGeometrico import simAnnealingGeometrico
 
 def GenerarGraficas():
     # Parámetros
@@ -24,7 +24,7 @@ def GenerarGraficas():
             distancias_finales = []
 
             for _ in range(iteraciones):
-                _, distancia, _ = simAnnealing(tsp, t0, 0.1, alpha)
+                _, distancia, _ = simAnnealingGeometrico(tsp, t0, 0.1, alpha)
                 distancias_finales.append(distancia)
 
             resultados_t0[t0]["Mejor"].append(np.min(distancias_finales))
@@ -87,7 +87,7 @@ def GenerarGraficas():
             distancias_finales = []
 
             for _ in range(iteraciones):
-                _, distancia, _ = simAnnealing(tsp, 1000, tf, alpha)
+                _, distancia, _ = simAnnealingGeometrico(tsp, 1000, tf, alpha)
                 distancias_finales.append(distancia)
 
             resultados_tf[tf]["Mejor"].append(np.min(distancias_finales))
