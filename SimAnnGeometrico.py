@@ -9,7 +9,7 @@ from TSPGenerator import generador
 from Utils import calcular_distancia, generar_solucion_inicial, obtener_vecino
 
 # Algoritmo Simulated Annealing
-def simAnnealing(tsp, t0, tf, alpha):
+def simAnnealingGeometrico(tsp, t0, tf, alpha):
     t = t0
     solucion = generar_solucion_inicial(len(tsp))
     random.shuffle(solucion)
@@ -54,7 +54,7 @@ def GenerarGraficas():
 
             for _ in range(iteraciones):
                 start_time = time.time()
-                _, distancia, mejores_distancias = simAnnealing(tsp, t0, tf, alpha)
+                _, distancia, mejores_distancias = simAnnealingGeometrico(tsp, t0, tf, alpha)
                 tiempos.append(time.time() - start_time)
                 distancias_finales.append(distancia)
                 convergencias.append(mejores_distancias)
@@ -70,7 +70,7 @@ def GenerarGraficas():
             resultados[alpha]["Convergencia"].append(np.mean(convergencias, axis=0))
 
     # Crear directorio de resultados
-    ruta_resultados = os.path.join(os.getcwd(), "resultados", "SimAnn")
+    ruta_resultados = os.path.join(os.getcwd(), "resultados", "SimAnnGeometrico")
     os.makedirs(ruta_resultados, exist_ok=True)
 
     # Mapa de colores basado en alpha
