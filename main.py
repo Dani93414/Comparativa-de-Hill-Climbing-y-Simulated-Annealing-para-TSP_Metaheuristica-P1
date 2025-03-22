@@ -1,6 +1,7 @@
 import os
 from TSPGenerator import generador
 
+
 nCiudades = int(input("Ingrese el número de ciudades: "))
 matriz_distancias = generador(nCiudades)
 
