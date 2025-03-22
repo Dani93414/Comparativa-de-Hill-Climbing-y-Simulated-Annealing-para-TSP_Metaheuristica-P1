@@ -36,9 +36,9 @@ def simAnnealingCauchy(tsp, t0, tf, M):
 
     return solucion, distancia, mejores_distancias
 
-def GenerarGraficas():
+def GenerarGraficas(matriz_tsp):
     # Parámetros iniciales
-    num_ciudades = list(range(2, 21))
+    num_ciudades = list(range(2, len(matriz_tsp) + 1))
     t0, tf = 1000, 0.1
     iteraciones = 10
 
@@ -51,21 +51,15 @@ def GenerarGraficas():
 
     # Calcular resultados para diferentes valores de M
     for M in valores_M:
-        tiempos_ejecucion = []
-
         for n in num_ciudades:
-            tsp = generador(n)
+            submatriz_tsp = [row[:n] for row in matriz_tsp[:n]]
             distancias_finales = []
             convergencias = []
-            tiempos = []
 
             for _ in range(iteraciones):
-                start_time = time.time()
-                _, distancia, mejores_distancias = simAnnealingCauchy(tsp, t0, tf, M)
-                tiempos.append(time.time() - start_time)
+                _, distancia, mejores_distancias = simAnnealingCauchy(submatriz_tsp, t0, tf, M)
                 distancias_finales.append(distancia)
                 convergencias.append(mejores_distancias)
-            tiempos_ejecucion.append(np.mean(tiempos))
 
             resultados[M]["Mejor"].append(np.min(distancias_finales))
             resultados[M]["Media"].append(np.mean(distancias_finales))
@@ -98,7 +92,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing Cauchy- Mejor, Peor y Media con Desviación Estándar")
     plt.xlabel("Número de ciudades (N)")
     plt.ylabel("Distancia")
-    plt.xticks(range(2, 21, 2)) 
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x)  
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Original_Results_Cauchy.png"), dpi=300, bbox_inches="tight")
@@ -113,7 +110,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Mejor y Peor Distancia (Cauchy Modificado)")
     plt.xlabel("N")
     plt.ylabel("Distancia")
-    plt.xticks(range(2, 21, 2))  # Eje X con valores de 1 a 20 de 2 en 2
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "SimmAnnCauchy_Mejor_Distancia.png"), dpi=300, bbox_inches="tight")
@@ -128,7 +128,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Óptimo Promedio (Cauchy Modificado)")
     plt.xlabel("N")
     plt.ylabel("Óptimo Promedio")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "SimmAnnCauchy_Optimo_Promedio.png"), dpi=300, bbox_inches="tight")
@@ -159,15 +162,4 @@ def GenerarGraficas():
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Distance_Evolution_20_Cities_Cauchy.png"), dpi=300, bbox_inches="tight")
-    plt.show()
-
-    # --- Gráfica 6: Gráfica tiempo de ejecución ---
-    plt.figure(figsize=(10, 5))
-    plt.plot(num_ciudades, tiempos_ejecucion, marker='s', linestyle='-', color='orange', label=f'Tiempo de ejecución ({iteraciones} iteraciones)')
-    plt.xlabel("Número de ciudades (N)")
-    plt.ylabel("Tiempo de ejecución (s)")
-    plt.title(f"Tiempo de ejecución vs Número de ciudades - Cauchy ({iteraciones} iteraciones)")
-    plt.grid()
-    plt.legend()
-    plt.savefig(os.path.join(ruta_resultados, f"Execution_Time_Cauchy_{iteraciones}.png"), dpi=300, bbox_inches="tight")
     plt.show()

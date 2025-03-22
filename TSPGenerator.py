@@ -1,17 +1,13 @@
 import random
 
 def generador(nCiudades):
-    tsp = []
+    tsp = [[0] * nCiudades for _ in range(nCiudades)]  # Inicializar matriz de ceros
+    
     for i in range(nCiudades):
-        distancias = []
-        for j in range(nCiudades):
-            if j == i:
-                distancias.append(0)
-            elif j < i:
-                distancias.append(tsp[j][i])
-            else:
-                distancias.append(random.randint(10, 1000))
-        tsp.append(distancias)
+        for j in range(i + 1, nCiudades):
+            distancia = random.randint(10, 1000)
+            tsp[i][j] = tsp[j][i] = distancia  # Asegurar simetría
+    
     return tsp
 
 def main():

@@ -1,9 +1,9 @@
 import random
 
 def calcular_distancia(ruta, matriz_distancias):
-    """
-    Calcula la distancia total de una ruta dada una matriz de distancias.
-    """
+    if not ruta:  # Si la ruta está vacía
+        return float('inf')  # Retorna un valor infinito o muy alto
+    
     distancia_total = 0
     for i in range(len(ruta) - 1):
         distancia_total += matriz_distancias[ruta[i]][ruta[i + 1]]
