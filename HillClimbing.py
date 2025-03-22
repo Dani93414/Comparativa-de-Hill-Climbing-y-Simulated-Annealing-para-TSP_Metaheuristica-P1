@@ -134,7 +134,7 @@ def GenerarGraficasMaxP(matriz_tsp):
     plt.hist(distancias_finales, bins=15, color='skyblue', edgecolor='black', alpha=0.7)
     plt.xlabel("Distancia Final")
     plt.ylabel("Frecuencia")
-    plt.title("Histograma de Soluciones Finales - Hill Climbing Estocástico")
+    plt.title("Histograma de Soluciones Finales - Hill Climbing MaxP")
     plt.grid()
     ruta_resultados = os.path.join(os.getcwd(), "resultados", "HillClimbing_MaxP")
     os.makedirs(ruta_resultados, exist_ok=True)
@@ -153,7 +153,6 @@ def GenerarGraficasEst(matriz_tsp):
     }
 
     for it in iteraciones_totales:
-        tiempos_ejecucion = []
         resultados["Iteraciones"][it] = {
             "Mejor": [],
             "Media": [],

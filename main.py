@@ -1,7 +1,6 @@
 import os
 from TSPGenerator import generador
 
-
 nCiudades = int(input("Ingrese el número de ciudades: "))
 matriz_distancias = generador(nCiudades)
 
@@ -29,8 +28,10 @@ def menu_simulated_annealing():
         print("1. SimAnn Geométrico")
         print("2. SimAnn Lineal")
         print("3. SimAnn Cauchy")
-        print("4. SimAnn Parámetros")
-        print("5. Volver al menú principal")
+        print("4. SimAnn Parámetros Geométrico")
+        print("5. SimAnn Parámetros Lineal")
+        print("6. SimAnn Parámetros Cauchy")
+        print("7. Volver al menú principal")
         opcion = input("Seleccione un algoritmo: ")
         
         if opcion == "1":
@@ -40,8 +41,12 @@ def menu_simulated_annealing():
         elif opcion == "3":
             ejecutar_simann_cauchy()
         elif opcion == "4":
-            ejecutar_simann_parametros()
+            ejecutar_simann_parametros_geo()
         elif opcion == "5":
+            ejecutar_simann_parametros_lineal()
+        elif opcion == "6":
+            ejecutar_simann_parametros_cauchy()
+        elif opcion == "7":
             break
         else:
             print("\nOpción no válida. Intente de nuevo.")
@@ -81,11 +86,23 @@ def ejecutar_simann_cauchy():
     GenerarGraficas(matriz_distancias)
     print("\nGráficos generados en /resultados/SimAnnCauchy")
 
-def ejecutar_simann_parametros():
-    from SimAnnParametros import GenerarGraficas
-    print("\nEjecutando SimAnnParametros...")
+def ejecutar_simann_parametros_geo():
+    from SimAnnParametrosGeometrico import GenerarGraficas
+    print("\nEjecutando SimAnnParametrosGeometrico...")
     GenerarGraficas(matriz_distancias)
-    print("\nGráficos generados en /resultados/SimAnnParam")
+    print("\nGráficos generados en /resultados/SimAnnParamGeo")
+
+def ejecutar_simann_parametros_lineal():
+    from SimAnnParametrosLineal import GenerarGraficas
+    print("\nEjecutando SimAnnParametrosLineal...")
+    GenerarGraficas(matriz_distancias)
+    print("\nGráficos generados en /resultados/SimAnnParamLineal")
+
+def ejecutar_simann_parametros_cauchy():
+    from SimAnnParametrosCauchy import GenerarGraficas
+    print("\nEjecutando SimAnnParametrosCauchy...")
+    GenerarGraficas(matriz_distancias)
+    print("\nGráficos generados en /resultados/SimAnnParamCauchy")
 
 def ejecutar_hill_climbing_maxp():
     from HillClimbing import GenerarGraficasMaxP
