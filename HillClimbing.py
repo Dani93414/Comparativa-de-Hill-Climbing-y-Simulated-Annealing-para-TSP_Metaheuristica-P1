@@ -107,7 +107,10 @@ def GenerarGraficasMaxP(matriz_tsp):
     plt.title("Hill Climbing Máxima Pendiente - Mejor, Peor y Media con Desviación Estándar")
     plt.xlabel("Número de ciudades (N)")
     plt.ylabel("Distancia")
-    plt.xticks(range(5, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Results_MaxP.png"), dpi=300, bbox_inches="tight")
@@ -133,7 +136,7 @@ def GenerarGraficasMaxP(matriz_tsp):
     plt.ylabel("Frecuencia")
     plt.title("Histograma de Soluciones Finales - Hill Climbing Estocástico")
     plt.grid()
-    ruta_resultados = os.path.join(os.getcwd(), "resultados", "HillClimbing_Est")
+    ruta_resultados = os.path.join(os.getcwd(), "resultados", "HillClimbing_MaxP")
     os.makedirs(ruta_resultados, exist_ok=True)
     plt.savefig(os.path.join(ruta_resultados, "Histogram_MaxP.png"), dpi=300, bbox_inches="tight")
     plt.show()
@@ -196,7 +199,10 @@ def GenerarGraficasEst(matriz_tsp):
         plt.title(f"Hill Climbing Estocástico ({it} Iteraciones) - Mejor, Peor y Media")
         plt.xlabel("Número de ciudades (N)")
         plt.ylabel("Distancia")
-        plt.xticks(range(5, 21, 2))
+        marcas_x = num_ciudades[::5]
+        if num_ciudades[-1] not in marcas_x:
+            marcas_x = np.append(marcas_x, num_ciudades[-1])
+        plt.xticks(marcas_x) 
         plt.legend()
         plt.grid()
         plt.savefig(os.path.join(ruta_resultados, f"Results_Est_{it}.png"), dpi=300, bbox_inches="tight")
@@ -215,17 +221,6 @@ def GenerarGraficasEst(matriz_tsp):
         plt.grid()
         plt.savefig(os.path.join(ruta_resultados, "Convergence_Est_100.png"), dpi=300, bbox_inches="tight")
         plt.show()
-
-    # Graficar tiempo de ejecución
-    plt.figure(figsize=(10, 5))
-    plt.plot(num_ciudades, tiempos_ejecucion, marker='s', linestyle='-', color='orange', label=f'Tiempo de ejecución ({it} iteraciones)')
-    plt.xlabel("Número de ciudades (N)")
-    plt.ylabel("Tiempo de ejecución (s)")
-    plt.title(f"Tiempo de ejecución vs Número de ciudades - Estocástico ({it} iteraciones)")
-    plt.grid()
-    plt.legend()
-    plt.savefig(os.path.join(ruta_resultados, f"Execution_Time_Est_{it}.png"), dpi=300, bbox_inches="tight")
-    plt.show()
 
     # Histograma de soluciones finales
     plt.figure(figsize=(10, 5))
