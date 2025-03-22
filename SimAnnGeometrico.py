@@ -8,6 +8,33 @@ import matplotlib.cm as cm
 from TSPGenerator import generador
 from Utils import calcular_distancia, generar_solucion_inicial, obtener_vecino
 
+
+# Generador de distancias entre ciudades con expansión de matriz
+def generador(n, matriz_actual=None):
+    if matriz_actual is None:
+        matriz_actual = [[0 if i == j else max(10, min(1000, int(random.gauss(500, 150)))) for j in range(n)] for i in range(n)]
+        for i in range(n):
+            for j in range(i + 1, n):
+                matriz_actual[j][i] = matriz_actual[i][j]  # Asegurar simetría
+        return matriz_actual
+
+    num_ciudades_actual = len(matriz_actual)
+
+    if num_ciudades_actual >= n:
+        return [fila[:n] for fila in matriz_actual[:n]]
+
+    nueva_matriz = [[0] * n for _ in range(n)]
+
+    for i in range(num_ciudades_actual):
+        for j in range(num_ciudades_actual):
+            nueva_matriz[i][j] = matriz_actual[i][j]
+
+    for i in range(n):
+        for j in range(i + 1, n):
+            if i >= num_ciudades_actual or j >= num_ciudades_actual:
+                nueva_matriz[i][j] = nueva_matriz[j][i] = max(10, min(1000, int(random.gauss(500, 150))))
+
+    return nueva_matriz
 # Algoritmo Simulated Annealing
 def simAnnealingGeometrico(tsp, t0, tf, alpha):
     t = t0
@@ -43,22 +70,26 @@ def GenerarGraficas():
     # Inicialización de resultados
     resultados = {alpha: {"Mejor": [], "Media": [], "Peor": [], "StdDev": [], "Convergencia": []} for alpha in alphas}
 
+    # Matriz de distancias reutilizable
+    matriz_tsp = None
+
     # Calcular resultados para diferentes valores de alpha
     for alpha in alphas:
-        tiempos_ejecucion = []
         for n in num_ciudades:
-            tsp = generador(n)
+
+            matriz_tsp = generador(n, matriz_tsp)  # Expandimos la matriz manteniendo datos previos
+
+            print(f"\nMatriz de distancias para {n} ciudades:")
+            for fila in matriz_tsp:
+                print(fila)  # Imprimir la matriz para verificar su consistencia
+
             distancias_finales = []
             convergencias = []
-            tiempos = []
 
             for _ in range(iteraciones):
-                start_time = time.time()
-                _, distancia, mejores_distancias = simAnnealingGeometrico(tsp, t0, tf, alpha)
-                tiempos.append(time.time() - start_time)
+                _, distancia, mejores_distancias = simAnnealing(matriz_tsp, t0, tf, alpha)
                 distancias_finales.append(distancia)
                 convergencias.append(mejores_distancias)
-            tiempos_ejecucion.append(np.mean(tiempos))
 
             resultados[alpha]["Mejor"].append(np.min(distancias_finales))
             resultados[alpha]["Media"].append(np.mean(distancias_finales))
