@@ -7,9 +7,9 @@ import time
 from TSPGenerator import generador
 from SimAnnGeometrico import simAnnealingGeometrico
 
-def GenerarGraficas():
+def GenerarGraficas(matriz_tsp):
     # Parámetros
-    num_ciudades = list(range(2, 21))
+    num_ciudades = list(range(2, len(matriz_tsp) + 1))
     t0_values = [500, 1000, 1500, 2000, 2500]
     tf_values = [0.01, 0.1, 1, 5, 10]
     alpha = 0.99
@@ -20,11 +20,11 @@ def GenerarGraficas():
 
     for t0 in t0_values:
         for n in num_ciudades:
-            tsp = generador(n)
+            submatriz_tsp = [row[:n] for row in matriz_tsp[:n]]
             distancias_finales = []
 
             for _ in range(iteraciones):
-                _, distancia, _ = simAnnealingGeometrico(tsp, t0, 0.1, alpha)
+                _, distancia, _ = simAnnealingGeometrico(submatriz_tsp, t0, 0.1, alpha)
                 distancias_finales.append(distancia)
 
             resultados_t0[t0]["Mejor"].append(np.min(distancias_finales))
@@ -45,7 +45,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Mejor Distancia para t0")
     plt.xlabel("N")
     plt.ylabel("Distancia")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Best_Distance_T0.png"))
@@ -58,7 +61,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Distancia Promedio para t0")
     plt.xlabel("N")
     plt.ylabel("Distancia Promedio")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Average_Distance_T0.png"))
@@ -72,7 +78,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Óptimo Promedio para t0")
     plt.xlabel("N")
     plt.ylabel("Óptimo Promedio")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Optimal_Average_T0.png"))
@@ -83,11 +92,11 @@ def GenerarGraficas():
 
     for tf in tf_values:
         for n in num_ciudades:
-            tsp = generador(n)
+            submatriz_tsp = [row[:n] for row in matriz_tsp[:n]]
             distancias_finales = []
 
             for _ in range(iteraciones):
-                _, distancia, _ = simAnnealingGeometrico(tsp, 1000, tf, alpha)
+                _, distancia, _ = simAnnealingGeometrico(submatriz_tsp, 1000, tf, alpha)
                 distancias_finales.append(distancia)
 
             resultados_tf[tf]["Mejor"].append(np.min(distancias_finales))
@@ -104,7 +113,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Mejor Distancia para tf")
     plt.xlabel("N")
     plt.ylabel("Distancia")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Best_Distance_Tf.png"))
@@ -117,7 +129,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Distancia Promedio para tf")
     plt.xlabel("N")
     plt.ylabel("Distancia Promedio")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Average_Distance_Tf.png"))
@@ -131,7 +146,10 @@ def GenerarGraficas():
     plt.title("Simulated Annealing - Óptimo Promedio para tf")
     plt.xlabel("N")
     plt.ylabel("Óptimo Promedio")
-    plt.xticks(range(2, 21, 2))
+    marcas_x = num_ciudades[::5]
+    if num_ciudades[-1] not in marcas_x:
+        marcas_x = np.append(marcas_x, num_ciudades[-1])
+    plt.xticks(marcas_x) 
     plt.legend()
     plt.grid()
     plt.savefig(os.path.join(ruta_resultados, "Optimal_Average_Tf.png"))

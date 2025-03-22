@@ -61,10 +61,9 @@ def hill_climbing_estocastico(matriz_distancias, iteraciones=1000):
     return mejor_ruta, mejor_distancia, mejores_distancias
 
 # Generar gráficas para Hill Climbing Máxima Pendiente
-def GenerarGraficasMaxP():
-    num_ciudades = list(range(5, 21))
+def GenerarGraficasMaxP(matriz_tsp):
+    num_ciudades = list(range(5, len(matriz_tsp) + 1))
     iteraciones = 100
-    tiempos_ejecucion = []
 
     # Diccionario para almacenar los resultados de las métricas
     resultados = {
@@ -76,18 +75,14 @@ def GenerarGraficasMaxP():
     }
 
     for n in num_ciudades:
-        matriz_distancias = generador(n)
+        submatriz_tsp = [row[:n] for row in matriz_tsp[:n]]
         distancias_finales = []
         convergencias = []
-        tiempos = []
 
         for _ in range(iteraciones):
-            start_time = time.time()
-            _, distancia, mejores_distancias = hill_climbing_maxima_pendiente(matriz_distancias)
-            tiempos.append(time.time() - start_time)
+            _, distancia, mejores_distancias = hill_climbing_maxima_pendiente(submatriz_tsp)
             distancias_finales.append(distancia)
             convergencias.append(mejores_distancias)
-        tiempos_ejecucion.append(np.mean(tiempos))
 
         resultados["Mejor"].append(np.min(distancias_finales))
         resultados["Media"].append(np.mean(distancias_finales))
@@ -131,17 +126,6 @@ def GenerarGraficasMaxP():
     plt.savefig(os.path.join(ruta_resultados, "Convergence_MaxP.png"), dpi=300, bbox_inches="tight")
     plt.show()
 
-    # Gráfico de tiempos de ejecución
-    plt.figure(figsize=(10, 5))
-    plt.plot(num_ciudades, tiempos_ejecucion, marker='o', linestyle='-', color='purple', label='Tiempo de ejecución')
-    plt.xlabel("Número de ciudades (N)")
-    plt.ylabel("Tiempo de ejecución (s)")
-    plt.title("Tiempo de ejecución vs Número de ciudades - Máxima Pendiente")
-    plt.grid()
-    plt.legend()
-    plt.savefig(os.path.join(ruta_resultados, "Execution_Time_MaxP.png"), dpi=300, bbox_inches="tight")
-    plt.show()
-
     # Histograma de soluciones finales
     plt.figure(figsize=(10, 5))
     plt.hist(distancias_finales, bins=15, color='skyblue', edgecolor='black', alpha=0.7)
@@ -155,8 +139,8 @@ def GenerarGraficasMaxP():
     plt.show()
 
 
-def GenerarGraficasEst():
-    num_ciudades = list(range(5, 21))
+def GenerarGraficasEst(matriz_tsp):
+    num_ciudades = list(range(5, len(matriz_tsp) + 1))
     iteraciones_totales = [100, 500, 1000]
     iteraciones_convergencia = 100  # Fijar el número de iteraciones para la gráfica de convergencia
 
@@ -177,19 +161,15 @@ def GenerarGraficasEst():
             resultados["Convergencia"][it] = []
 
         for n in num_ciudades:
-            matriz_distancias = generador(n)
+            submatriz_tsp = [row[:n] for row in matriz_tsp[:n]]
             distancias_finales = []
             convergencias = []
-            tiempos = []
 
             for _ in range(10): #Cambiar aqui numero de ejecuciones para ver la variabilidad
-                start_time = time.time()
-                _, distancia, mejores_distancias = hill_climbing_estocastico(matriz_distancias, iteraciones=it)
-                tiempos.append(time.time() - start_time)                
+                _, distancia, mejores_distancias = hill_climbing_estocastico(submatriz_tsp, iteraciones=it)
                 distancias_finales.append(distancia)
                 if it == iteraciones_convergencia:
                     convergencias.append(mejores_distancias)
-            tiempos_ejecucion.append(np.mean(tiempos))
 
             resultados["Iteraciones"][it]["Mejor"].append(np.min(distancias_finales))
             resultados["Iteraciones"][it]["Media"].append(np.mean(distancias_finales))

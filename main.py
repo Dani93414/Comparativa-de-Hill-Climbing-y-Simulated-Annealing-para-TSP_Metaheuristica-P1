@@ -1,4 +1,8 @@
 import os
+from TSPGenerator import generador
+
+nCiudades = int(input("Ingrese el número de ciudades: "))
+matriz_distancias = generador(nCiudades)
 
 def menu_principal():
     while True:
@@ -60,38 +64,38 @@ def menu_hill_climbing():
 
 def ejecutar_simann():
     from SimAnnGeometrico import GenerarGraficas
-    print("\nEjecutando SimAnn...")
-    GenerarGraficas()
-    print("\nGráficos generados en /resultados/SimAnn")
+    print("\nEjecutando SimAnnGeometrico...")
+    GenerarGraficas(matriz_distancias)
+    print("\nGráficos generados en /resultados/SimAnnGeometrico")
 
 def ejecutar_simann_lineal():
     from SimAnnLineal import GenerarGraficas
     print("\nEjecutando SimAnnLineal...")
-    GenerarGraficas()
+    GenerarGraficas(matriz_distancias)
     print("\nGráficos generados en /resultados/SimAnnLineal")
 
 def ejecutar_simann_cauchy():
     from SimAnnCauchy import GenerarGraficas
     print("\nEjecutando SimAnnCauchy...")
-    GenerarGraficas()
+    GenerarGraficas(matriz_distancias)
     print("\nGráficos generados en /resultados/SimAnnCauchy")
 
 def ejecutar_simann_parametros():
     from SimAnnParametros import GenerarGraficas
     print("\nEjecutando SimAnnParametros...")
-    GenerarGraficas()
+    GenerarGraficas(matriz_distancias)
     print("\nGráficos generados en /resultados/SimAnnParam")
 
 def ejecutar_hill_climbing_maxp():
     from HillClimbing import GenerarGraficasMaxP
     print("\nEjecutando Hill Climbing Máxima Pendiente...")
-    GenerarGraficasMaxP()
+    GenerarGraficasMaxP(matriz_distancias)
     print("\nGráficos generados en /resultados/HillClimbingMaxP")
 
 def ejecutar_hill_climbing_est():
     from HillClimbing import GenerarGraficasEst
     print("\nEjecutando Hill Climbing Estocástico...")
-    GenerarGraficasEst()
+    GenerarGraficasEst(matriz_distancias)
     print("\nGráficos generados en /resultados/HillClimbingEst")
 
 if __name__ == "__main__":
