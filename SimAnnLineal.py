@@ -9,7 +9,7 @@ from TSPGenerator import generador
 from Utils import calcular_distancia, generar_solucion_inicial, obtener_vecino
 
 # Algoritmo Simulated Annealing (enfriamiento lineal)
-def simAnnealing(tsp, t0, tf, beta):
+def simAnnealingLineal(tsp, t0, tf, beta):
     t = t0
     solucion = generar_solucion_inicial((len(tsp)))
     random.shuffle(solucion)
@@ -52,7 +52,7 @@ def GenerarGraficas(matriz_tsp):
             convergencias = []
     
             for _ in range(iteraciones):
-                _, distancia, mejores_distancias = simAnnealing(submatriz_tsp, t0, tf, beta)
+                _, distancia, mejores_distancias = simAnnealingLineal(submatriz_tsp, t0, tf, beta)
                 distancias_finales.append(distancia)
                 convergencias.append(mejores_distancias)
 

@@ -81,7 +81,7 @@ def GenerarGraficas(matriz_tsp):
     # Banda de desviación estándar
     plt.fill_between(num_ciudades, media - std_dev, media + std_dev, color='blue', alpha=0.2, label="Desviación Estándar")
 
-    plt.title("Simulated Annealing - Mejor, Peor y Media con Desviación Estándar")
+    plt.title("Simulated Annealing Geométrico - Mejor, Peor y Media con Desviación Estándar")
     plt.xlabel("Número de ciudades (N)")
     plt.ylabel("Distancia")
     marcas_x = num_ciudades[::5]
@@ -99,7 +99,7 @@ def GenerarGraficas(matriz_tsp):
         plt.plot(num_ciudades, resultados[alpha]["Mejor"], label=f"Mejor α={alpha}", color=color)
         plt.plot(num_ciudades, resultados[alpha]["Peor"], label=f"Peor α={alpha}", color=color, linestyle="dashed")
 
-    plt.title("Simulated Annealing - Mejor y Peor Distancia")
+    plt.title("Simulated Annealing Geométrico - Mejor y Peor Distancia")
     plt.xlabel("Número de ciudades (N)")
     plt.ylabel("Distancia")
     marcas_x = num_ciudades[::5]
@@ -117,7 +117,7 @@ def GenerarGraficas(matriz_tsp):
         optimal_average = np.array(resultados[alpha]["Mejor"]) / np.array(resultados[alpha]["Peor"])
         plt.plot(num_ciudades, optimal_average, label=f"Óptimo α={alpha}", color=color)
 
-    plt.title("Simulated Annealing - Óptimo Promedio")
+    plt.title("Simulated Annealing Geométrico - Óptimo Promedio")
     plt.xlabel("Número de ciudades (N)")
     plt.ylabel("Óptimo Promedio")
     marcas_x = num_ciudades[::5]
